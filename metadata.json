@@ -1,0 +1,109 @@
+import { Conversation, UserProfile, AppSettings } from './types';
+
+export const INITIAL_USER: UserProfile = {
+  name: 'Alex Morgan',
+  email: 'alex.morgan@example.com',
+  avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCX9BU5YM8rgrB7YvA2RZdqQyYYGMdAyScX9yYUztBAWqB_CvJLHxgW7bMpY66o1oiBNzcQimSdgepeCFLkmElsWHPNGAzQjbOSC3wvdgzn7xCK4YLHAlIJN_gs54UB8ymr1Cf5xk4j4fYZuvi2xJnoZJh_siQT-xAua6z9K7GNXfSr_-X4-lszkAVhetQ2iPgp5Y43fENWvdDoM-GZEbYlafMVKnygLg7xsoUEM2VqWL3zmWZ18-xvQ-Z-nnENcKPD0eGxWKczWhpZ',
+  isPro: true,
+};
+
+export const INITIAL_SETTINGS: AppSettings = {
+  theme: 'light',
+  ambientMotion: true,
+  responseDetail: 4,
+  tone: 'Professional',
+  threeDBackground: true,
+  selectedModel: 'gemini-3.6-flash',
+  systemInstruction: 'You are My Chat, a highly professional, articulate, and accurate AI assistant.',
+};
+
+export const INITIAL_CONVERSATIONS: Conversation[] = [
+  {
+    id: 'conv-1',
+    title: 'Product Strategy Framework',
+    preview: 'Based on recent market trends, we should focus on high-fidelity interaction design and tactile UI responsiveness...',
+    timestamp: '2m ago',
+    isPinned: true,
+    iconType: 'bolt',
+    messages: [
+      {
+        id: 'm1',
+        role: 'user',
+        text: 'Can you outline a modern product strategy framework for our upcoming AI assistant launch?',
+        timestamp: '10:14 AM'
+      },
+      {
+        id: 'm2',
+        role: 'assistant',
+        text: 'Based on recent market trends, we should focus on high-fidelity interaction design and tactile UI responsiveness.\n\nKey Strategy Pillars:\n1. Technical Minimalism: Clean typography and intuitive density.\n2. Server-side AI Acceleration: Instant responses via low-latency endpoints.\n3. Frictionless History Access: Effortless search and categorizations.',
+        timestamp: '10:15 AM'
+      }
+    ]
+  },
+  {
+    id: 'conv-2',
+    title: 'Resume Review V2',
+    preview: "I've analyzed your CV. Let's optimize the technical skills section for maximum executive impact.",
+    timestamp: 'Yesterday',
+    isPinned: false,
+    iconType: 'description',
+    messages: [
+      {
+        id: 'm3',
+        role: 'user',
+        text: 'Please review my resume draft for senior technical leadership roles.',
+        timestamp: 'Yesterday 3:30 PM'
+      },
+      {
+        id: 'm4',
+        role: 'assistant',
+        text: "I've analyzed your CV. Let's optimize the technical skills section for maximum executive impact. Consider grouping methodologies by Architecture, Cloud Infrastructure, and Full-Stack Systems.",
+        timestamp: 'Yesterday 3:32 PM'
+      }
+    ]
+  },
+  {
+    id: 'conv-3',
+    title: 'Tailwind Config Bug',
+    preview: 'To fix the spacing and font theme issues, extend the spacing object in your Tailwind config file...',
+    timestamp: 'Oct 24',
+    isPinned: false,
+    iconType: 'code',
+    messages: [
+      {
+        id: 'm5',
+        role: 'user',
+        text: 'Why are my custom Tailwind spacing variables throwing syntax errors in v4?',
+        timestamp: 'Oct 24 11:00 AM'
+      },
+      {
+        id: 'm6',
+        role: 'assistant',
+        text: 'To fix the spacing and font theme issues, ensure you extend the theme or use CSS variable mappings `@theme` directives in Tailwind v4.',
+        timestamp: 'Oct 24 11:01 AM'
+      }
+    ]
+  },
+  {
+    id: 'conv-4',
+    title: 'Quarterly Executive Pitch',
+    preview: 'Here is the draft slide deck outline highlighting our Q3 metrics and user growth trajectory.',
+    timestamp: 'Oct 18',
+    isPinned: false,
+    iconType: 'chat',
+    messages: [
+      {
+        id: 'm7',
+        role: 'user',
+        text: 'Help me draft an executive summary for Q3 performance.',
+        timestamp: 'Oct 18 2:15 PM'
+      },
+      {
+        id: 'm8',
+        role: 'assistant',
+        text: 'Here is the draft slide deck outline highlighting our Q3 metrics and user growth trajectory.',
+        timestamp: 'Oct 18 2:16 PM'
+      }
+    ]
+  }
+];

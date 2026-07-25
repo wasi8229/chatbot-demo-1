@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-surface: #f8f9fa;
+    --text-main: #191c1d;
+    --surface-card: #ffffff;
+    --surface-low: #f3f4f5;
+    --surface-high: #e7e8e9;
+    --border-color: #cfc4c5;
+    --primary-black: #000000;
+  }
+
+  .dark {
+    --bg-surface: #09090b;
+    --text-main: #f4f4f5;
+    --surface-card: #18181b;
+    --surface-low: #27272a;
+    --surface-high: #3f3f46;
+    --border-color: #27272a;
+    --primary-black: #ffffff;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Custom Tactile & Recessed Styling */
+.tactile-shadow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+}
+
+.dark .tactile-shadow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+.inner-recessed {
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+}
+
+.btn-tactile {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Custom Range Slider */
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+.dark input[type=range]::-webkit-slider-runnable-track {
+  background: #3f3f46;
+}
+input[type=range]::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #000000;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -7px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.dark input[type=range]::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+/* 3D Bouncing Dots Loader */
+.dots-3d {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 22px;
+  padding: 0 2px;
+}
+
+.dots-3d .dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #6b6b6b, #000000 65%);
+  animation: dot-bounce-3d 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: center bottom;
+}
+
+.dark .dots-3d .dot {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #a3a3a3 65%);
+}
+
+.dots-3d .dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 9px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+  transform: translateX(-50%) scale(1);
+  animation: dot-shadow-3d 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.dark .dots-3d .dot::after {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dots-3d .dot:nth-child(1) { animation-delay: 0s; }
+.dots-3d .dot:nth-child(2) { animation-delay: 0.15s; }
+.dots-3d .dot:nth-child(3) { animation-delay: 0.3s; }
+.dots-3d .dot:nth-child(1)::after { animation-delay: 0s; }
+.dots-3d .dot:nth-child(2)::after { animation-delay: 0.15s; }
+.dots-3d .dot:nth-child(3)::after { animation-delay: 0.3s; }
+
+@keyframes dot-bounce-3d {
+  0%, 100% {
+    transform: translateY(0) scale(1, 0.92);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+  25% {
+    transform: translateY(-1px) scale(0.96, 1.05);
+  }
+  50% {
+    transform: translateY(-11px) scale(1.05, 0.95) rotate(8deg);
+    box-shadow: 0 8px 6px rgba(0, 0, 0, 0.08);
+  }
+  75% {
+    transform: translateY(-1px) scale(0.96, 1.05);
+  }
+}
+
+@keyframes dot-shadow-3d {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.45);
+    opacity: 0.2;
+  }
+}
+
+/* Hide scrollbars for clean aesthetic */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,39 @@
+export type AppScreen = 'login' | 'chat' | 'history' | 'settings';
+
+export type ThemeMode = 'light' | 'dark' | 'system';
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  timestamp: string;
+  status?: 'sending' | 'sent' | 'error';
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  preview: string;
+  timestamp: string;
+  isPinned?: boolean;
+  messages: ChatMessage[];
+  iconType?: 'bolt' | 'description' | 'code' | 'chat';
+  category?: string;
+}
+
+export interface UserProfile {
+  name: string;
+  email: string;
+  avatarUrl: string;
+  isPro: boolean;
+}
+
+export interface AppSettings {
+  theme: ThemeMode;
+  ambientMotion: boolean;
+  responseDetail: number; // 1-10
+  tone: 'Professional' | 'Casual' | 'Creative';
+  threeDBackground: boolean;
+  selectedModel: string;
+  systemInstruction: string;
+}
